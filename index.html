@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Itachi Tools • Custom Links</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #000000;
+      font-family: 'Segoe UI', 'Poppins', system-ui, 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Itachi Mobile Background (Red & Dark) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, rgba(140, 20, 20, 0.35), #010101 88%),
+                  repeating-linear-gradient(45deg, rgba(200, 40, 40, 0.05) 0px, rgba(200, 40, 40, 0.05) 2px, transparent 2px, transparent 12px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 80%, rgba(255, 0, 0, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseAura 4s infinite alternate;
+    }
+
+    @keyframes pulseAura {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.7; }
+    }
+
+    /* Mobile Card */
+    .mobile-app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(5, 3, 10, 0.82);
+      backdrop-filter: blur(20px);
+      border-radius: 48px;
+      border: 1px solid rgba(255, 70, 70, 0.5);
+      box-shadow: 0 20px 35px -5px black, 0 0 0 1px rgba(220, 30, 30, 0.2) inset;
+      padding: 20px 16px 28px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #FFB347, #FF4A4A, #C62828);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+    .badge {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #ffae70;
+      border: 0.5px solid #ff5e5e;
+    }
+
+    /* 5 Fixtures Grid */
+    .fixtures {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 15px 0 20px;
+    }
+
+    .fix-card {
+      background: linear-gradient(145deg, rgba(28, 18, 35, 0.95), rgba(12, 6, 18, 0.9));
+      border-radius: 34px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid rgba(255, 85, 85, 0.45);
+      box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fix-card:active {
+      transform: scale(0.96);
+      background: linear-gradient(145deg, #381c2a, #1e0e1a);
+      border-color: #ff5a5a;
+      transition: 0.03s linear;
+    }
+
+    /* Ripple Effect */
+    .ripple-mob {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 80, 80, 0.6), rgba(220, 30, 30, 0));
+      transform: scale(0);
+      animation: rippleAnim 0.5s linear forwards;
+      pointer-events: none;
+      z-index: 15;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(8); opacity: 0; }
+    }
+
+    .fix-icon {
+      font-size: 3rem;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 6px black);
+      display: inline-block;
+    }
+    .fix-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFF2E0, #FFA559);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 4px;
+    }
+    .fix-sub {
+      font-size: 0.6rem;
+      background: rgba(0, 0, 0, 0.6);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 30px;
+      color: #ffbc8c;
+      font-weight: 500;
+    }
+
+    /* last card (mobile control) special */
+    .fix-card:last-child {
+      background: linear-gradient(145deg, #2d1a2f, #1c0f20);
+      border-color: #ff7a5c;
+    }
+
+    @media (max-width: 480px) {
+      .fixtures {
+        gap: 12px;
+      }
+      .fix-card:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    /* telegram bottom */
+    .tele-link {
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 60px;
+      padding: 12px 12px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      border: 0.5px solid #ff6f6f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #ffd7a5;
+    }
+    .tele-link span:first-child {
+      font-size: 1.2rem;
+    }
+    strong {
+      color: #ffa559;
+    }
+
+    /* Toast */
+    .toast-mob {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #0a0505e0;
+      backdrop-filter: blur(20px);
+      color: #ffbc6e;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      z-index: 2000;
+      border: 1px solid #ff7b4a;
+      text-align: center;
+      white-space: nowrap;
+      max-width: 85vw;
+      white-space: normal;
+      line-height: 1.3;
+      pointer-events: none;
+      opacity: 0;
+      transition: 0.2s;
+      font-family: monospace;
+    }
+
+    /* floating feathers */
+    .float-item {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.2;
+      filter: drop-shadow(0 0 2px crimson);
+      animation: floatSlow 12s infinite alternate;
+    }
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.15; }
+      100% { transform: translate(-10px, -18px) rotate(5deg); opacity: 0.35; }
+    }
+
+    /* card entrance */
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fix-card {
+      animation: cardRise 0.35s ease backwards;
+    }
+    .fix-card:nth-child(1) { animation-delay: 0.02s; }
+    .fix-card:nth-child(2) { animation-delay: 0.07s; }
+    .fix-card:nth-child(3) { animation-delay: 0.12s; }
+    .fix-card:nth-child(4) { animation-delay: 0.17s; }
+    .fix-card:nth-child(5) { animation-delay: 0.22s; }
+  </style>
+</head>
+<body>
+
+<div class="mobile-app">
+  <div class="header">
+    <h1>◈ MANGEKYŌ ◈</h1>
+    <div class="badge">
+      <span>🕷️</span> ITACHI'S FORBIDDEN TOOLS <span>🐦‍⬛</span>
+    </div>
+  </div>
+
+  <!-- 5 FIXTURES with custom links -->
+  <div class="fixtures">
+    <!-- 1. HEADSHOT - link baad mein dalega (temporary placeholder) -->
+    <div class="fix-card" data-link="https://t.me/setupvideos89" data-name="HEADSHOT">
+      <div class="fix-icon">🎯</div>
+      <div class="fix-title">HEADSHOT</div>
+      <div class="fix-sub">coming soon</div>
+    </div>
+    <!-- 2. LOCATION - mediafire hologram -->
+    <div class="fix-card" data-link="https://www.mediafire.com/file/yqcbwuzknpj72g4/FF+GLOBAL+NEW++HOLOGRAM+V3.zip/file" data-name="LOCATION">
+      <div class="fix-icon">📍</div>
+      <div class="fix-title">LOCATION</div>
+      <div class="fix-sub">hologram + spoof</div>
+    </div>
+    <!-- 3. FAKE LAG - mediafire apk -->
+    <div class="fix-card" data-link="https://www.mediafire.com/file/d50xda7v3r5suoa/FAKE+LAG+++HYPER+SPEED+++TELEPORT+HACK+🚀+.apk/file" data-name="FAKE LAG">
+      <div class="fix-icon">🐍</div>
+      <div class="fix-title">FAKE LAG</div>
+      <div class="fix-sub">hyper speed + teleport</div>
+    </div>
+    <!-- 4. PROXY DIAMOND - website link -->
+    <div class="fix-card" data-link="https://proxyserverfreefire.com.in/" data-name="PROXY DIAMOND">
+      <div class="fix-icon">💎</div>
+      <div class="fix-title">PROXY DIAMOND</div>
+      <div class="fix-sub">proxy server freefire</div>
+    </div>
+    <!-- 5. MOBILE CONTROL - mediafire apk -->
+    <div class="fix-card" data-link="https://www.mediafire.com/file/hdbfzvqndnhhabp/w8premiumyt_1.0_sign.apk/file" data-name="MOBILE CONTROL">
+      <div class="fix-icon">📱⚡</div>
+      <div class="fix-title">MOBILE CONTROL</div>
+      <div class="fix-sub">w8premium control</div>
+    </div>
+  </div>
+
+  <div class="tele-link">
+    <span>🔮</span> TAP ANY FIXTURE → OPENS ITS OWN LINK <span>📡</span>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-mob">⚡ opening link ⚡</div>
+
+<script>
+  (function() {
+    const toastEl = document.getElementById('toastMsg');
+    let toastTimeout = null;
+    
+    function showToast(msg, duration = 1300) {
+      if (!toastEl) return;
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastEl.textContent = msg || "⚡ redirecting now ⚡";
+      toastEl.style.opacity = "1";
+      toastEl.style.transform = "translateX(-50%) scale(1)";
+      toastTimeout = setTimeout(() => {
+        toastEl.style.opacity = "0";
+        toastEl.style.transform = "translateX(-50%) scale(0.9)";
+      }, duration);
+    }
+    
+    // ripple effect
+    function createRipple(e, card) {
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      let clientX, clientY;
+      if (e.touches) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      const x = clientX - rect.left - size / 2;
+      const y = clientY - rect.top - size / 2;
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple-mob';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripple.style.position = 'absolute';
+      ripple.style.pointerEvents = 'none';
+      card.style.position = 'relative';
+      card.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 520);
+    }
+    
+    // handle tap: open the specific link of each fixture
+    function onCardTap(event) {
+      let card = event.currentTarget;
+      if (!card.classList.contains('fix-card')) {
+        card = event.target.closest('.fix-card');
+        if (!card) return;
+      }
+      
+      if (card.getAttribute('data-busy') === 'true') return;
+      card.setAttribute('data-busy', 'true');
+      
+      const link = card.getAttribute('data-link');
+      const name = card.getAttribute('data-name') || card.querySelector('.fix-title')?.innerText || "Tool";
+      
+      if (!link) {
+        showToast(`⚠️ ${name} : link not added yet`, 1400);
+        card.setAttribute('data-busy', 'false');
+        return;
+      }
+      
+      // ripple + haptic
+      createRipple(event, card);
+      if (navigator.vibrate) navigator.vibrate(35);
+      
+      showToast(`✨ ${name} · opening link ✨`, 1100);
+      
+      setTimeout(() => {
+        window.open(link, '_blank');
+        setTimeout(() => card.setAttribute('data-busy', 'false'), 500);
+      }, 70);
+      
+      setTimeout(() => {
+        if (card) card.setAttribute('data-busy', 'false');
+      }, 800);
+    }
+    
+    // attach listeners to all 5 cards
+    const allCards = document.querySelectorAll('.fix-card');
+    allCards.forEach(card => {
+      card.addEventListener('click', onCardTap);
+      card.addEventListener('touchstart', (e) => {}, { passive: true });
+    });
+    
+    // add floating effects (mobile friendly)
+    function addFloaters() {
+      const icons = ['🐦‍⬛', '🪶', '🍂', '🕸️', '👁️'];
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement('div');
+        el.className = 'float-item';
+        el.innerHTML = icons[i % icons.length];
+        el.style.fontSize = `${18 + Math.random() * 15}px`;
+        el.style.bottom = `${Math.random() * 80}%`;
+        el.style.left = `${Math.random() * 85}%`;
+        el.style.animationDuration = `${9 + Math.random() * 12}s`;
+        el.style.opacity = 0.15 + Math.random() * 0.2;
+        document.body.appendChild(el);
+      }
+    }
+    addFloaters();
+    
+    // extra red glow
+    const glowDiv = document.createElement('div');
+    glowDiv.style.position = 'fixed';
+    glowDiv.style.bottom = '0px';
+    glowDiv.style.left = '0px';
+    glowDiv.style.width = '130px';
+    glowDiv.style.height = '130px';
+    glowDiv.style.background = 'radial-gradient(circle, rgba(200, 30, 30, 0.25), transparent)';
+    glowDiv.style.filter = 'blur(40px)';
+    glowDiv.style.pointerEvents = 'none';
+    glowDiv.style.zIndex = '0';
+    document.body.appendChild(glowDiv);
+    
+    // prevent pinch zoom on mobile
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+    
+    console.log("✅ 5 fixtures with custom links | Location, Fake Lag, Proxy Diamond, Mobile Control, Headshot (temp)");
+  })();
+</script>
+</body>
+</html>
